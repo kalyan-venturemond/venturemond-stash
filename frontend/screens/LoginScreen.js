@@ -38,17 +38,21 @@ export default function LoginScreen({ navigation, setIsAuthenticated }) {
                     value={password}
                     onChangeText={setPassword}
                     secureTextEntry={!showPassword}
+                    autoComplete="off"
+                    textContentType="none"
                 />
-                <TouchableOpacity
-                    style={styles.eyeIcon}
-                    onPress={() => setShowPassword(!showPassword)}
-                >
-                    <Ionicons
-                        name={showPassword ? 'eye-off-outline' : 'eye-outline'}
-                        size={22}
-                        color="#666"
-                    />
-                </TouchableOpacity>
+                {password.length > 0 && (
+                    <TouchableOpacity
+                        style={styles.eyeIcon}
+                        onPress={() => setShowPassword(!showPassword)}
+                    >
+                        <Ionicons
+                            name={showPassword ? 'eye-off-outline' : 'eye-outline'}
+                            size={22}
+                            color="#666"
+                        />
+                    </TouchableOpacity>
+                )}
             </View>
 
             <TouchableOpacity style={styles.button} onPress={handleLogin}>

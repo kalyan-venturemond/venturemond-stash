@@ -40,17 +40,21 @@ export default function SignupScreen({ navigation, setIsAuthenticated }) {
                     value={password}
                     onChangeText={setPassword}
                     secureTextEntry={!showPassword}
+                    autoComplete="off"
+                    textContentType="none"
                 />
-                <TouchableOpacity
-                    style={styles.eyeIcon}
-                    onPress={() => setShowPassword(!showPassword)}
-                >
-                    <Ionicons
-                        name={showPassword ? 'eye-off-outline' : 'eye-outline'}
-                        size={22}
-                        color="#666"
-                    />
-                </TouchableOpacity>
+                {password.length > 0 && (
+                    <TouchableOpacity
+                        style={styles.eyeIcon}
+                        onPress={() => setShowPassword(!showPassword)}
+                    >
+                        <Ionicons
+                            name={showPassword ? 'eye-off-outline' : 'eye-outline'}
+                            size={22}
+                            color="#666"
+                        />
+                    </TouchableOpacity>
+                )}
             </View>
 
             <View style={styles.passwordContainer}>
@@ -60,17 +64,21 @@ export default function SignupScreen({ navigation, setIsAuthenticated }) {
                     value={confirmPassword}
                     onChangeText={setConfirmPassword}
                     secureTextEntry={!showConfirmPassword}
+                    autoComplete="off"
+                    textContentType="none"
                 />
-                <TouchableOpacity
-                    style={styles.eyeIcon}
-                    onPress={() => setShowConfirmPassword(!showConfirmPassword)}
-                >
-                    <Ionicons
-                        name={showConfirmPassword ? 'eye-off-outline' : 'eye-outline'}
-                        size={22}
-                        color="#666"
-                    />
-                </TouchableOpacity>
+                {confirmPassword.length > 0 && (
+                    <TouchableOpacity
+                        style={styles.eyeIcon}
+                        onPress={() => setShowConfirmPassword(!showConfirmPassword)}
+                    >
+                        <Ionicons
+                            name={showConfirmPassword ? 'eye-off-outline' : 'eye-outline'}
+                            size={22}
+                            color="#666"
+                        />
+                    </TouchableOpacity>
+                )}
             </View>
 
             <TouchableOpacity style={styles.button} onPress={handleSignup}>
