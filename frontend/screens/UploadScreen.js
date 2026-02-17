@@ -12,7 +12,7 @@ import {
 import * as ImagePicker from 'expo-image-picker';
 import { Ionicons } from '@expo/vector-icons';
 
-const BACKEND_API_URL = process.env.BACKEND_API_URL || 'http://localhost:5000';
+const BACKEND_API_URL = 'http://192.168.1.27:5000';
 
 export default function UploadScreen({ navigation }) {
     const [selectedImage, setSelectedImage] = useState(null);
@@ -87,31 +87,43 @@ export default function UploadScreen({ navigation }) {
         setUploading(true);
 
         try {
+            console.log('🚀 Starting upload...');
+            console.log('📸 Image URI:', selectedImage.uri);
+            console.log('🌐 Backend URL:', BACKEND_API_URL);
+
             // Create FormData
             const formData = new FormData();
 
-            // Add image to FormData
+            // Get file extension
             const uriParts = selectedImage.uri.split('.');
             const fileType = uriParts[uriParts.length - 1];
 
-            formData.append('image', {
+            // For React Native, we need to append the file with proper format
+            const file = {
                 uri: selectedImage.uri,
-                name: `photo.${fileType}`,
+                name: `photo_${Date.now()}.${fileType}`,
                 type: `image/${fileType}`,
-            });
+            };
+
+            console.log('📦 File object:', file);
+            formData.append('image', file);
+
+            console.log('📤 Sending request to:', `${BACKEND_API_URL}/api/upload`);
 
             // Upload to backend
+            // IMPORTANT: Don't set Content-Type header - let fetch set it automatically with boundary
             const response = await fetch(`${BACKEND_API_URL}/api/upload`, {
                 method: 'POST',
                 body: formData,
-                headers: {
-                    'Content-Type': 'multipart/form-data',
-                },
             });
 
+            console.log('📥 Response status:', response.status);
+
             const data = await response.json();
+            console.log('📄 Response data:', data);
 
             if (response.ok) {
+                console.log('✅ Upload successful!');
                 Alert.alert(
                     'Success!',
                     'Image uploaded successfully',
@@ -126,12 +138,20 @@ export default function UploadScreen({ navigation }) {
                     ]
                 );
             } else {
-                throw new Error(data.message || 'Upload failed');
+                throw new Error(data.message || data.error || 'Upload failed');
             }
 
         } catch (error) {
-            console.error('Upload error:', error);
-            Alert.alert('Upload Failed', error.message);
+            console.error('❌ Upload error:', error);
+            console.error('❌ Error details:', {
+                message: error.message,
+                name: error.name,
+                stack: error.stack
+            });
+            Alert.alert(
+                'Upload Failed',
+                `Error: ${error.message}\n\nPlease check:\n1. Backend is running\n2. Same WiFi network\n3. Backend URL: ${BACKEND_API_URL}`
+            );
         } finally {
             setUploading(false);
         }

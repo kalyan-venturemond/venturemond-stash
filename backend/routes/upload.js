@@ -76,4 +76,23 @@ router.post('/upload', upload.single('image'), async (req, res) => {
     }
 });
 
+// Multer error handler
+router.use((error, req, res, next) => {
+    if (error instanceof multer.MulterError) {
+        console.error('❌ Multer error:', error.message);
+        return res.status(400).json({
+            error: 'File upload error',
+            message: error.message
+        });
+    } else if (error) {
+        console.error('❌ Upload middleware error:', error.message);
+        return res.status(400).json({
+            error: 'Upload error',
+            message: error.message,
+            hint: 'This app is designed for mobile devices. Web browser uploads may not work properly. Please test on a mobile device or emulator.'
+        });
+    }
+    next();
+});
+
 module.exports = router;

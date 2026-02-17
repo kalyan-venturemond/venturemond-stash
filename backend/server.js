@@ -63,11 +63,12 @@ app.use((err, req, res, next) => {
 
 const PORT = process.env.PORT || 5000;
 
-app.listen(PORT, () => {
+app.listen(PORT, '0.0.0.0', () => {
     console.log('='.repeat(50));
     console.log(`🚀 Server started successfully`);
     console.log(`📡 Server running on port ${PORT}`);
-    console.log(`🌐 API URL: http://localhost:${PORT}`);
-    console.log(`💚 Health check: http://localhost:${PORT}/health`);
+    console.log(`🌐 Local: http://localhost:${PORT}`);
+    console.log(`📱 Network: http://192.168.1.27:${PORT}`);
+    console.log(`💚 Health check: http://192.168.1.27:${PORT}/health`);
     console.log('='.repeat(50));
 });

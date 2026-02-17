@@ -29,8 +29,7 @@ const uploadToS3 = async (fileBuffer, fileName, mimeType) => {
         Bucket: BUCKET_NAME,
         Key: `uploads/${Date.now()}-${fileName}`,
         Body: fileBuffer,
-        ContentType: mimeType,
-        ACL: 'public-read'
+        ContentType: mimeType
     };
 
     try {
@@ -38,8 +37,12 @@ const uploadToS3 = async (fileBuffer, fileName, mimeType) => {
         console.log('✅ File uploaded to S3:', data.Location);
         return data.Location;
     } catch (error) {
-        console.error('❌ S3 upload error:', error);
-        throw new Error('Failed to upload to S3');
+        console.error('❌ S3 upload error:');
+        console.error('Error code:', error.code);
+        console.error('Error message:', error.message);
+        console.error('Status code:', error.statusCode);
+        console.error('Full error:', JSON.stringify(error, null, 2));
+        throw new Error(`Failed to upload to S3: ${error.message}`);
     }
 };
 
