@@ -34,10 +34,15 @@ app.get('/', (req, res) => {
         message: 'Welcome to Venturemond Stash API',
         version: '1.0.0',
         endpoints: {
-            health: '/health'
+            health: '/health',
+            upload: '/api/upload'
         }
     });
 });
+
+// Routes
+const uploadRoutes = require('./routes/upload');
+app.use('/api', uploadRoutes);
 
 // 404 handler
 app.use((req, res) => {

@@ -150,6 +150,8 @@ const styles = StyleSheet.create({
         flex: 1,
         padding: 15,
         fontSize: 16,
+        // Hide browser's built-in password reveal button
+        outlineStyle: 'none',
     },
     eyeIcon: {
         padding: 10,
