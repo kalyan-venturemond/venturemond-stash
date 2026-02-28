@@ -1,72 +1,61 @@
 import React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
+
 import LoginScreen from './screens/LoginScreen';
 import SignupScreen from './screens/SignupScreen';
-import HomeScreen from './screens/HomeScreen';
-import UploadScreen from './screens/UploadScreen';
-import './web-password-fix.css';
+import MainTabNavigator from './navigation/MainTabNavigator';
 
 const Stack = createNativeStackNavigator();
 
+const HEADER_STYLE = {
+  headerStyle: { backgroundColor: '#16a37e' },
+  headerTintColor: '#fff',
+  headerTitleStyle: { fontWeight: 'bold' },
+};
+
 export default function App() {
-  // For Day 1, we'll start with Auth stack
-  // In Day 2+, we'll add proper authentication logic
   const [isAuthenticated, setIsAuthenticated] = React.useState(false);
 
   return (
     <NavigationContainer>
-      {!isAuthenticated ? (
-        // Auth Stack
-        <Stack.Navigator
-          screenOptions={{
-            headerStyle: {
-              backgroundColor: '#16a37e',
-            },
-            headerTintColor: '#fff',
-            headerTitleStyle: {
-              fontWeight: 'bold',
-            },
-          }}
-        >
+      <Stack.Navigator screenOptions={HEADER_STYLE}>
+        {!isAuthenticated ? (
+          // ── Auth Screens ──────────────────────────────────────
+          <>
+            <Stack.Screen
+              name="Login"
+              options={{ title: 'Venturemond Stash' }}
+            >
+              {(props) => (
+                <LoginScreen
+                  {...props}
+                  setIsAuthenticated={setIsAuthenticated}
+                />
+              )}
+            </Stack.Screen>
+
+            <Stack.Screen
+              name="Signup"
+              options={{ title: 'Create Account' }}
+            >
+              {(props) => (
+                <SignupScreen
+                  {...props}
+                  setIsAuthenticated={setIsAuthenticated}
+                />
+              )}
+            </Stack.Screen>
+          </>
+        ) : (
+          // ── Main App (Bottom Tabs) ────────────────────────────
           <Stack.Screen
-            name="Login"
-            options={{ title: 'Venturemond Stash' }}
-          >
-            {(props) => <LoginScreen {...props} setIsAuthenticated={setIsAuthenticated} />}
-          </Stack.Screen>
-          <Stack.Screen
-            name="Signup"
-            options={{ title: 'Create Account' }}
-          >
-            {(props) => <SignupScreen {...props} setIsAuthenticated={setIsAuthenticated} />}
-          </Stack.Screen>
-        </Stack.Navigator>
-      ) : (
-        // Main App Stack
-        <Stack.Navigator
-          screenOptions={{
-            headerStyle: {
-              backgroundColor: '#16a37e',
-            },
-            headerTintColor: '#fff',
-            headerTitleStyle: {
-              fontWeight: 'bold',
-            },
-          }}
-        >
-          <Stack.Screen
-            name="Home"
-            component={HomeScreen}
-            options={{ title: 'My Stash' }}
+            name="MainTabs"
+            component={MainTabNavigator}
+            options={{ headerShown: false }} // tabs have their own headers
           />
-          <Stack.Screen
-            name="Upload"
-            component={UploadScreen}
-            options={{ title: 'Upload Memory' }}
-          />
-        </Stack.Navigator>
-      )}
+        )}
+      </Stack.Navigator>
     </NavigationContainer>
   );
 }

@@ -42,7 +42,10 @@ app.get('/', (req, res) => {
 
 // Routes
 const uploadRoutes = require('./routes/upload');
+const memoryCardRoutes = require('./routes/memoryCards');
+
 app.use('/api', uploadRoutes);
+app.use('/api', memoryCardRoutes);
 
 // 404 handler
 app.use((req, res) => {
@@ -68,7 +71,7 @@ app.listen(PORT, '0.0.0.0', () => {
     console.log(`🚀 Server started successfully`);
     console.log(`📡 Server running on port ${PORT}`);
     console.log(`🌐 Local: http://localhost:${PORT}`);
-    console.log(`📱 Network: http://192.168.1.27:${PORT}`);
-    console.log(`💚 Health check: http://192.168.1.27:${PORT}/health`);
+    console.log(`📱 Network: http://192.168.0.17:${PORT}`);
+    console.log(`💚 Health check: http://192.168.0.17:${PORT}/health`);
     console.log('='.repeat(50));
 });

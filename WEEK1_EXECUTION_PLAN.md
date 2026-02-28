@@ -291,7 +291,7 @@ git push origin dev
 
 ### **Workflow:**
 
-#### **Step 1: Backend - Smart Sorting** (45 min)
+#### **Step 1: Backend - Smart Sorting** (45 min) ✅
 1. Update `GET /memory-cards` query:
    ```javascript
    MemoryCard.find()
@@ -302,7 +302,7 @@ git push origin dev
    ```
 2. Add filter for expired cards (optional)
 
-#### **Step 2: Frontend - Countdown Display** (45 min)
+#### **Step 2: Frontend - Countdown Display** (45 min) ✅
 1. Create helper function:
    ```javascript
    function getExpiryText(expiryDate) {
@@ -315,7 +315,7 @@ git push origin dev
    ```
 2. Display countdown in card
 
-#### **Step 3: Visual Priority** (30 min)
+#### **Step 3: Visual Priority** (30 min) ✅
 1. Highlight expiring soon cards (red border)
 2. Gray out expired cards
 3. Add "Expiring Soon" section header

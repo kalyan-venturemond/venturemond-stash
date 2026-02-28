@@ -10,9 +10,10 @@ import {
     ScrollView
 } from 'react-native';
 import * as ImagePicker from 'expo-image-picker';
+import * as Network from 'expo-network';
 import { Ionicons } from '@expo/vector-icons';
 
-const BACKEND_API_URL = 'http://192.168.1.27:5000';
+const BACKEND_API_URL = 'http://192.168.0.17:5000';
 
 export default function UploadScreen({ navigation }) {
     const [selectedImage, setSelectedImage] = useState(null);
@@ -51,8 +52,7 @@ export default function UploadScreen({ navigation }) {
 
         const result = await ImagePicker.launchImageLibraryAsync({
             mediaTypes: ImagePicker.MediaTypeOptions.Images,
-            allowsEditing: true,
-            aspect: [4, 3],
+            allowsEditing: false,  // No forced crop — use full image for best OCR
             quality: 0.8,
         });
 
@@ -67,8 +67,7 @@ export default function UploadScreen({ navigation }) {
         if (!hasPermission) return;
 
         const result = await ImagePicker.launchCameraAsync({
-            allowsEditing: true,
-            aspect: [4, 3],
+            allowsEditing: false,  // No forced crop — use full image for best OCR
             quality: 0.8,
         });
 
@@ -82,6 +81,21 @@ export default function UploadScreen({ navigation }) {
         if (!selectedImage) {
             Alert.alert('No Image', 'Please select an image first');
             return;
+        }
+
+        // PRE-FLIGHT: Network Connection Check
+        try {
+            const networkState = await Network.getNetworkStateAsync();
+            if (!networkState.isConnected) {
+                Alert.alert(
+                    'No Internet Connection',
+                    'Please turn on WiFi or mobile data and try again.',
+                    [{ text: 'Retry', style: 'default' }]
+                );
+                return; // Stop upload instantly
+            }
+        } catch (e) {
+            console.log('⚠️ Network check skipped:', e);
         }
 
         setUploading(true);
@@ -148,9 +162,11 @@ export default function UploadScreen({ navigation }) {
                 name: error.name,
                 stack: error.stack
             });
+            // It's a server/upload error but we keep it friendly for users
             Alert.alert(
                 'Upload Failed',
-                `Error: ${error.message}\n\nPlease check:\n1. Backend is running\n2. Same WiFi network\n3. Backend URL: ${BACKEND_API_URL}`
+                'We could not save your memory. Please try again or check your connection later.',
+                [{ text: 'Retry', style: 'default' }]
             );
         } finally {
             setUploading(false);

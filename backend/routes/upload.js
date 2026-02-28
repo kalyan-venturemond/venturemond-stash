@@ -1,6 +1,8 @@
 const express = require('express');
 const multer = require('multer');
 const { uploadToS3 } = require('../config/s3');
+const { extractText } = require('../services/ocrService');
+const { extractStructuredData } = require('../services/aiService');
 const MemoryCard = require('../models/MemoryCard');
 
 const router = express.Router();
@@ -44,13 +46,43 @@ router.post('/upload', upload.single('image'), async (req, res) => {
             req.file.mimetype
         );
 
-        // Create memory card entry
+        // Step 1: Extract raw text using Tesseract OCR
+        let extractedText = '';
+        try {
+            console.log('🔍 Starting OCR extraction...');
+            extractedText = await extractText(req.file.buffer, req.file.mimetype);
+            console.log('📄 Extracted Text Length:', extractedText.length);
+            console.log('📄 Extracted Text:\n', extractedText);
+        } catch (ocrError) {
+            console.warn('⚠️ OCR failed, continuing without text:', ocrError.message);
+        }
+
+        // Step 2: Extract structured data using AI
+        let summary = '';
+        let category = 'other';
+        let expiryDate = null;
+        try {
+            const aiResult = await extractStructuredData(extractedText, req.file.buffer, req.file.mimetype);
+            if (aiResult) {
+                summary = aiResult.summary || '';
+                category = aiResult.category || 'other';
+                // Parse expiry_date safely
+                if (aiResult.expiry_date) {
+                    const parsed = new Date(aiResult.expiry_date);
+                    expiryDate = isNaN(parsed.getTime()) ? null : parsed;
+                }
+            }
+        } catch (aiError) {
+            console.warn('⚠️ AI extraction failed, continuing without structured data:', aiError.message);
+        }
+
+        // Step 3: Create memory card with all extracted data
         const memoryCard = new MemoryCard({
             imageUrl: imageUrl,
-            extractedText: '', // Will be filled by OCR in Day 3
-            summary: '', // Will be filled by AI in Day 4
-            category: 'other', // Default category
-            expiryDate: null
+            extractedText: extractedText,
+            summary: summary,
+            category: category,
+            expiryDate: expiryDate
         });
 
         await memoryCard.save();

@@ -4,7 +4,7 @@
 ## 🛠️ **Tech Stack**
 
 - **Database**: MongoDB (not PostgreSQL)
-- **OCR**: Sarvam Vision API (not Google Vision)
+- **OCR**: Tesseract.js (Local OCR)
 - **AI**: Sarvam AI API (not OpenAI)
 - **Storage**: AWS S3
 
@@ -111,13 +111,13 @@ User uploads image → Stored successfully → DB entry created.
 
 **Backend:**
 
-> ● Integrate **Sarvam Vision API** (OCR)
+> ● Integrate **Tesseract.js** (Local OCR) ✅
 >
-> ● After upload → send image to Sarvam OCR
+> ● After upload → processed locally with Tesseract ✅
 >
-> ● Extract raw text
+> ● Extract raw text ✅
 >
-> ● Save extracted_text in MemoryCards table
+> ● Save extracted_text in MemoryCards table ✅
 
 Log extracted text in console for now.
 
@@ -134,9 +134,9 @@ Upload receipt → See extracted text in backend logs.
 
 **Backend:**
 
-> ● Integrate **Sarvam AI API** (for structured extraction)
+> ● Integrate **Sarvam AI API** (for structured extraction) ✅
 >
-> ● Create structured prompt:
+> ● Create structured prompt: ✅
 
 Example:
 
@@ -150,17 +150,17 @@ Return JSON only.
 
 **Validate:**
 
-> ● Date parsing (ISO format)
+> ● Date parsing (ISO format) ✅
 >
-> ● Null handling if no expiry
+> ● Null handling if no expiry ✅
 
 Save:
 
-> ● summary
+> ● summary ✅
 >
-> ● category
+> ● category ✅
 >
-> ● expiry_date
+> ● expiry_date ✅
 
 Deliverable:
 
